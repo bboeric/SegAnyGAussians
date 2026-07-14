@@ -1,0 +1,17 @@
+*.pyc
+__pycache__/
+.vscode
+.idea
+.DS_Store
+output/
+data/
+build/
+*.egg-info/
+*.pth
+*.pt
+*.ply
+*.zip
+*.so
+segmentation_res/
+screenshots/
+*.ipynb_checkpoints/

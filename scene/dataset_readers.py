@@ -233,8 +233,17 @@ def readCamerasFromTransforms(path, transformsfile, white_background, extension=
             FovY = fovy 
             FovX = fovx
 
+            feature_path = os.path.join(path, "clip_features", image_name + ".pt")
+            mask_path = os.path.join(path, "sam_masks", image_name + ".pt")
+            scale_path = os.path.join(path, "mask_scales", image_name + ".pt")
+
+            features = torch.load(feature_path) if os.path.exists(feature_path) else None
+            masks = torch.load(mask_path) if os.path.exists(mask_path) else None
+            mask_scales = torch.load(scale_path) if os.path.exists(scale_path) else None
+
             cam_infos.append(CameraInfo(uid=idx, R=R, T=T, FovY=FovY, FovX=FovX, image=image,
-                            image_path=image_path, image_name=image_name, width=image.size[0], height=image.size[1]))
+                            image_path=image_path, image_name=image_name, width=image.size[0], height=image.size[1],
+                            features=features, masks=masks, mask_scales=mask_scales))
             
     return cam_infos
 
